@@ -1,16 +1,78 @@
-# React + Vite
+## Employee Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Employee Management Dashboard built using React.js. This application allows users to manage employee records through CRUD operations, search, filtering and salary sorting.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[View Live Application](https://employee-management-application-phi.vercel.app/)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Add new employees
+- Edit existing employee details
+- Delete employee records with confirmation
+- Search employees by name
+- Filter employees by department
+- Sort employees by salary (ascending and descending)
+- Dashboard statistics:
+  - Total employees
+  - IT employees
+  - HR employees
+  - Finance employees
+  - Average salary
+- LocalStorage data persistence
+- Responsive design for desktop and mobile devices
+- Mobile-friendly employee cards with Edit and Delete actions
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- JavaScript (ES6)
+- HTML5
+- CSS3
+- Vite
+- Browser LocalStorage
+- Git and GitHub
+- Vercel
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Arjun-ind/employee-management-app.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd employee-management-app
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Data Storage
+
+Employee records are stored in browser LocalStorage. Data is persisted within the same browser but is not shared between users or devices.
+
+## Future Improvements
+
+- Backend integration using Node.js and Express
+- Database integration
+- User authentication
+- REST API integration
+- Automated testing
+
+## Author
+
+Developed as a React.js portfolio project.
