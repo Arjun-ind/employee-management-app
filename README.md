@@ -63,7 +63,22 @@ npm run dev
 
 ## Data Storage
 
-Employee records are stored in browser LocalStorage. Data is persisted within the same browser but is not shared between users or devices.
+Employee records are stored in browser LocalStorage. Data is persisted within the same browser but is not shared between users or devices. 
+
+
+
+## Screenshots
+
+### Desktop View
+![Desktop Dashboard](screenshots/desktop.png)
+
+### Mobile Dashboard
+![Mobile Dashboard](screenshots/mobile-dashboard.png)
+
+### Mobile Employee Cards
+![Mobile Employee Cards](screenshots/mobile-employees.png) 
+
+
 
 ## Future Improvements
 
