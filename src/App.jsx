@@ -21,7 +21,7 @@ class App extends Component {
             { id: 7, name: "Sneha", department: "IT", salary: 42000 },
             { id: 8, name: "Vishnu", department: "HR", salary: 25000 },
             { id: 9, name: "Meera", department: "Finance", salary: 28000 },
-            { id: 10, name: "Kiran", department: "IT", salary: 32000 }
+            { id: 10, name: "Kiran", department: "IT", salary: 32000 },
           ],
 
       searchInput: "",
@@ -31,7 +31,7 @@ class App extends Component {
       employeeName: "",
       employeeDepartment: "",
       employeeSalary: "",
-      editingEmployeeId: null
+      editingEmployeeId: null,
     };
   }
 
@@ -44,19 +44,19 @@ class App extends Component {
 
   searchInputValue = (event) => {
     this.setState({
-      searchInput: event.target.value
+      searchInput: event.target.value,
     });
   };
 
   departmentChange = (event) => {
     this.setState({
-      selectedDepartment: event.target.value
+      selectedDepartment: event.target.value,
     });
   };
 
   sortEmployees = (event) => {
     this.setState({
-      sortOrder: event.target.value
+      sortOrder: event.target.value,
     });
   };
 
@@ -66,25 +66,25 @@ class App extends Component {
       editingEmployeeId: null,
       employeeName: "",
       employeeDepartment: "",
-      employeeSalary: ""
+      employeeSalary: "",
     });
   };
 
   employeeNameChange = (event) => {
     this.setState({
-      employeeName: event.target.value
+      employeeName: event.target.value,
     });
   };
 
   employeeDepartmentChange = (event) => {
     this.setState({
-      employeeDepartment: event.target.value
+      employeeDepartment: event.target.value,
     });
   };
 
   employeeSalaryChange = (event) => {
     this.setState({
-      employeeSalary: event.target.value
+      employeeSalary: event.target.value,
     });
   };
 
@@ -106,38 +106,46 @@ class App extends Component {
 
     if (this.state.editingEmployeeId === null) {
       const newEmployee = {
-        id: this.state.employees.length > 0
-          ? Math.max(...this.state.employees.map(employee => employee.id)) + 1
-          : 1,
+        id:
+          this.state.employees.length > 0
+            ? Math.max(
+                ...this.state.employees.map(
+                  (employee) => employee.id
+                )
+              ) + 1
+            : 1,
         name,
         department: this.state.employeeDepartment,
-        salary
+        salary,
       };
 
       this.setState(
-        prevState => ({
+        (prevState) => ({
           employees: [...prevState.employees, newEmployee],
           showForm: false,
           employeeName: "",
           employeeDepartment: "",
-          employeeSalary: ""
+          employeeSalary: "",
         }),
         this.saveEmployees
       );
-
     } else {
-      const updatedEmployees = this.state.employees.map(employee => {
-        if (employee.id === this.state.editingEmployeeId) {
-          return {
-            ...employee,
-            name,
-            department: this.state.employeeDepartment,
-            salary
-          };
-        }
+      const updatedEmployees = this.state.employees.map(
+        (employee) => {
+          if (
+            employee.id === this.state.editingEmployeeId
+          ) {
+            return {
+              ...employee,
+              name,
+              department: this.state.employeeDepartment,
+              salary,
+            };
+          }
 
-        return employee;
-      });
+          return employee;
+        }
+      );
 
       this.setState(
         {
@@ -146,7 +154,7 @@ class App extends Component {
           showForm: false,
           employeeName: "",
           employeeDepartment: "",
-          employeeSalary: ""
+          employeeSalary: "",
         },
         this.saveEmployees
       );
@@ -155,7 +163,7 @@ class App extends Component {
 
   editEmployee = (id) => {
     const selectedEmployee = this.state.employees.find(
-      employee => employee.id === id
+      (employee) => employee.id === id
     );
 
     if (!selectedEmployee) return;
@@ -165,8 +173,10 @@ class App extends Component {
       editingEmployeeId: selectedEmployee.id,
       employeeName: selectedEmployee.name,
       employeeDepartment: selectedEmployee.department,
-      employeeSalary: String(selectedEmployee.salary)
+      employeeSalary: String(selectedEmployee.salary),
     });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   cancelForm = () => {
@@ -175,7 +185,7 @@ class App extends Component {
       employeeDepartment: "",
       employeeSalary: "",
       editingEmployeeId: null,
-      showForm: false
+      showForm: false,
     });
   };
 
@@ -187,12 +197,12 @@ class App extends Component {
     if (!confirmDelete) return;
 
     const updatedEmployees = this.state.employees.filter(
-      employee => employee.id !== id
+      (employee) => employee.id !== id
     );
 
     this.setState(
       {
-        employees: updatedEmployees
+        employees: updatedEmployees,
       },
       this.saveEmployees
     );
@@ -207,7 +217,7 @@ class App extends Component {
       showForm,
       employeeName,
       employeeDepartment,
-      employeeSalary
+      employeeSalary,
     } = this.state;
 
     // Dashboard calculations
@@ -215,54 +225,56 @@ class App extends Component {
     const totalEmployees = employees.length;
 
     const totalITEmployees = employees.filter(
-      employee => employee.department === "IT"
+      (employee) => employee.department === "IT"
     ).length;
 
     const totalHrEmployees = employees.filter(
-      employee => employee.department === "HR"
-    ).length; 
+      (employee) => employee.department === "HR"
+    ).length;
 
-    const totalFinanceEmployees = employees.filter( 
-      employee => employee.department === "Finance").length
+    const totalFinanceEmployees = employees.filter(
+      (employee) => employee.department === "Finance"
+    ).length;
 
     const totalSalary = employees.reduce(
       (acc, employee) => acc + employee.salary,
       0
     );
 
-    const averageSalary = employees.length > 0
-      ? totalSalary / employees.length
-      : 0;
+    const averageSalary =
+      employees.length > 0
+        ? totalSalary / employees.length
+        : 0;
 
     // Search and department filtering
 
-    const filteredEmployees = employees.filter(employee => {
+    const filteredEmployees = employees.filter((employee) => {
       return (
-        employee.name.toLowerCase().includes(searchInput.toLowerCase()) &&
-        (
-          selectedDepartment === "All" ||
-          employee.department === selectedDepartment
-        )
+        employee.name
+          .toLowerCase()
+          .includes(searchInput.toLowerCase()) &&
+        (selectedDepartment === "All" ||
+          employee.department === selectedDepartment)
       );
     });
 
     // Salary sorting
 
-    const sortedEmployees = [...filteredEmployees].sort((a, b) => {
-      if (sortOrder === "ASC") {
-        return a.salary - b.salary;
-      }
+    const sortedEmployees = [...filteredEmployees].sort(
+      (a, b) => {
+        if (sortOrder === "ASC") {
+          return a.salary - b.salary;
+        }
 
-      return b.salary - a.salary;
-    });
+        return b.salary - a.salary;
+      }
+    );
 
     return (
       <div className="app-container">
-
         {/* Dashboard Header */}
 
         <div className="dashboard-header">
-
           <div className="header-title">
             <h1>Employee Management</h1>
             <p>Manage your employees</p>
@@ -274,7 +286,6 @@ class App extends Component {
           >
             Add Employees
           </button>
-
         </div>
 
         {/* Add and Edit Employee Form */}
@@ -284,7 +295,6 @@ class App extends Component {
             className="employee-form"
             onSubmit={this.addEmployee}
           >
-
             <h2>
               {this.state.editingEmployeeId === null
                 ? "Add New Employee"
@@ -339,14 +349,12 @@ class App extends Component {
             >
               Cancel
             </button>
-
           </form>
         )}
 
         {/* Dashboard Statistics */}
 
         <div className="dashboard-stats">
-
           <div className="stat-card">
             <h3>Total Employees</h3>
             <p>{totalEmployees}</p>
@@ -362,8 +370,8 @@ class App extends Component {
             <p>{totalHrEmployees}</p>
           </div>
 
-          <div className = "stat-card"> 
-            <h3>Finance Employees</h3> 
+          <div className="stat-card">
+            <h3>Finance Employees</h3>
             <p>{totalFinanceEmployees}</p>
           </div>
 
@@ -373,13 +381,11 @@ class App extends Component {
               ₹{Math.round(averageSalary).toLocaleString("en-IN")}
             </p>
           </div>
-
         </div>
 
         {/* Search and Filters */}
 
         <div className="filter-toolbar">
-
           <input
             type="text"
             onChange={this.searchInputValue}
@@ -404,7 +410,6 @@ class App extends Component {
             <option value="DESC">Descending</option>
             <option value="ASC">Ascending</option>
           </select>
-
         </div>
 
         {/* Employee Count */}
@@ -413,12 +418,62 @@ class App extends Component {
           Showing {sortedEmployees.length}
         </p>
 
-        {/* Employee Table */}
+        {/* Mobile Employee Cards */}
+
+        <div className="mobile-employee-list">
+          {sortedEmployees.length > 0 ? (
+            sortedEmployees.map((employee) => (
+              <div
+                className="mobile-employee-card"
+                key={employee.id}
+              >
+                <div className="mobile-card-header">
+                  <h3>{employee.name}</h3>
+                  <span>#{employee.id}</span>
+                </div>
+
+                <p>
+                  <strong>Department:</strong>{" "}
+                  {employee.department}
+                </p>
+
+                <p>
+                  <strong>Salary:</strong>{" "}
+                  ₹{employee.salary.toLocaleString("en-IN")}
+                </p>
+
+                <div className="mobile-card-actions">
+                  <button
+                    type="button"
+                    className="edit-btn"
+                    onClick={() =>
+                      this.editEmployee(employee.id)
+                    }
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    className="delete-btn"
+                    onClick={() =>
+                      this.deleteEmployee(employee.id)
+                    }
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p>No Employees Found</p>
+          )}
+        </div>
+
+        {/* Desktop Employee Table */}
 
         <div className="table-container">
-
           <table>
-
             <thead>
               <tr>
                 <th>ID</th>
@@ -431,18 +486,12 @@ class App extends Component {
             </thead>
 
             <tbody>
-
               {sortedEmployees.length > 0 ? (
-
-                sortedEmployees.map(employee => (
+                sortedEmployees.map((employee) => (
                   <tr key={employee.id}>
-
                     <td>{employee.id}</td>
-
                     <td>{employee.name}</td>
-
                     <td>{employee.department}</td>
-
                     <td>
                       ₹{employee.salary.toLocaleString("en-IN")}
                     </td>
@@ -451,7 +500,9 @@ class App extends Component {
                       <button
                         type="button"
                         className="edit-btn"
-                        onClick={() => this.editEmployee(employee.id)}
+                        onClick={() =>
+                          this.editEmployee(employee.id)
+                        }
                       >
                         Edit
                       </button>
@@ -461,32 +512,28 @@ class App extends Component {
                       <button
                         type="button"
                         className="delete-btn"
-                        onClick={() => this.deleteEmployee(employee.id)}
+                        onClick={() =>
+                          this.deleteEmployee(employee.id)
+                        }
                       >
                         Delete
                       </button>
                     </td>
-
                   </tr>
                 ))
-
               ) : (
-
                 <tr>
                   <td colSpan="6">No Employees Found</td>
                 </tr>
-
               )}
-
             </tbody>
-
           </table>
-
         </div>
-
       </div>
     );
   }
 }
 
 export default App;
+
+

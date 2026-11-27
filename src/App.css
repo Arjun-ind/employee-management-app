@@ -319,3 +319,64 @@ th {
     padding: 18px;
   }
 }
+
+
+
+/* Mobile Employee Cards */
+
+.mobile-employee-list {
+  display: none;
+}
+
+.mobile-employee-card {
+  background: #ffffff;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.mobile-card-header h3 {
+  font-size: 17px;
+  color: #1f2937;
+}
+
+.mobile-card-header span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.mobile-employee-card p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 10px;
+}
+
+.mobile-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mobile-card-actions button {
+  flex: 1;
+  padding: 11px;
+}
+
+@media (max-width: 600px) {
+  .table-container {
+    display: none;
+  }
+
+  .mobile-employee-list {
+    display: block;
+  }
+}
