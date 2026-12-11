@@ -72,11 +72,14 @@ Employee records are stored in browser LocalStorage. Data is persisted within th
 ### Desktop View
 ![Desktop Dashboard](screenshots/desktop.png)
 
-### Mobile Dashboard
-![Mobile Dashboard](screenshots/mobile-dashboard.png)
 
-### Mobile Employee Cards
-![Mobile Employee Cards](screenshots/mobile-employees.png) 
+
+## Mobile Dashboard
+
+![Mobile Dashboard](./screenshots/Mobile%20View.png)
+
+## Mobile Employee Card
+![Mobile Employee Cards](./screenshots/Mobile%20View%202.png)
 
 
 
